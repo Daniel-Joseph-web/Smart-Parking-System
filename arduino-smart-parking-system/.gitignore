@@ -1,0 +1,17 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor / temporary files
+*.swp
+*.swo
+*.tmp
+.vscode/
+.idea/
+
+# Build output
+*.hex
+*.elf
+*.bin
+*.o
+__pycache__/
