@@ -2,6 +2,10 @@
 
 A single-bay parking barrier built on an Arduino Uno. Two HC-SR04 ultrasonic sensors watch the entrance and the parking bay; a servo-operated barrier opens when a car arrives and the bay is free. A 16x2 I2C LCD, three LEDs and a buzzer show the current status.
 
+![Working hardware — parking free, gate open](media/parking-system-front.jpg)
+
+Bench prototype used as proof of work. LCD shows `Parking: FREE` / `Gate: OPEN`, yellow LED on, servo at 90 degrees.
+
 ## Simulation
 
 Run the circuit in Mokxi: [Smart parking system (fork)](https://mokxi.com/p/GgaUvlrNuhoQzcrO?utm_source=share&utm_medium=link&ref=joseph-daniel)
@@ -33,7 +37,7 @@ arduino-smart-parking-system/
     └── README.md
 ```
 
-`media/README.md` explains which photos and video to add there from the physical build.
+`media/parking-system-front.jpg` is the working bench photo. A side view and demonstration video can still be added later.
 
 ## What it does
 
@@ -58,6 +62,7 @@ If your LCD I2C backpack is not at `0x27`, change the address in the `lcd` decla
 - [Pin configuration](hardware/pin-configuration.md)
 - [System architecture](docs/system-architecture.md)
 - [Working principle](docs/working-principle.md)
+- [Flowchart](docs/flowchart.png)
 - [Simulation notes](simulation/README.md)
 
 ## License
