@@ -1,14 +1,66 @@
 # Smart Parking System
 
-Arduino Uno single-bay parking barrier. Two HC-SR04 ultrasonic sensors watch the entrance and the bay. A servo opens the gate when a car arrives and the space is free. Status is shown on a 16x2 LCD, three LEDs and a buzzer.
+A single-bay parking barrier built on an Arduino Uno. Two HC-SR04 ultrasonic sensors watch the entrance and the parking bay; a servo-operated barrier opens when a car arrives and the bay is free. A 16x2 I2C LCD, three LEDs and a buzzer show the current status.
 
-![Working hardware — parking free, gate open](arduino-smart-parking-system/media/parking-system-front.jpg)
+![Working hardware — parking free, gate open](media/parking-system-front.jpg)
 
-Bench prototype. The LCD reads `Parking: FREE` / `Gate: OPEN`, the yellow LED is on and the servo is at the open position.
+[Demo — run the circuit in Mokxi](https://mokxi.com/p/APXWzouKcLyUz02o?utm_source=share&utm_medium=link&ref=joseph-daniel)
 
-Project files live in [arduino-smart-parking-system/](arduino-smart-parking-system/).
+Bench prototype. The LCD reads `Parking: FREE` / `Gate: OPEN`, the yellow LED is on and the servo is at the open position. See [simulation/README.md](simulation/README.md) for how to run the sim. The circuit diagram in [docs/circuit-diagram.png](docs/circuit-diagram.png) is a screenshot of that circuit.
 
-- Sketch: [src/smart_parking.ino](arduino-smart-parking-system/src/smart_parking.ino)
-- Circuit (Mokxi screenshot): [docs/circuit-diagram.png](arduino-smart-parking-system/docs/circuit-diagram.png)
-- Flowchart: [docs/flowchart.png](arduino-smart-parking-system/docs/flowchart.png)
-- Run it in the browser: [Mokxi simulation](https://mokxi.com/p/APXWzouKcLyUz02o?utm_source=share&utm_medium=link&ref=joseph-daniel)
+## What it does
+
+- Entrance sensor sees a car within 50 cm and the bay sensor says the bay is free: the servo swings the barrier to 90 degrees and a short beep sounds.
+- The barrier stays up while the car is in the entrance zone, then closes 1.5 s after the entrance clears.
+- If the bay is occupied, the barrier stays down, `ACCESS DENIED` appears on the LCD and a longer tone plays until the car leaves the entrance.
+- The LCD shows `Parking: FREE` / `Parking: FULL` on line 1 and the gate state on line 2. Red means full, yellow means gate open, green means free and closed.
+
+## Limitations
+
+- One parking space only. There is no second bay, no queue and no payment logic.
+- The barrier closes 1.5 s after the entrance sensor is clear. There is no extra sensor on the arm, so the gate can come down on a car that is still passing under it if the entrance reading drops early.
+
+## Getting started
+
+1. Open `src/smart_parking.ino` in the Arduino IDE.
+2. Install **LiquidCrystal_I2C** via Sketch > Include Library > Manage Libraries. `Servo` and `Wire` are bundled with the IDE.
+3. Wire the circuit using [hardware/pin-configuration.md](hardware/pin-configuration.md) and [docs/circuit-diagram.png](docs/circuit-diagram.png).
+4. Select Arduino Uno and the correct port, then upload.
+5. Open the Serial Monitor at 9600 baud. Once a second it prints `Entry: … cm | Park: … cm | Occupied: yes/no`. Occupancy and gate text live on the LCD, not on Serial.
+
+If your LCD I2C backpack is not at `0x27`, change the address in the `lcd` declaration near the top of the sketch. Thresholds, servo angles and timings are constants in the same place.
+
+## Project layout
+
+```
+├── README.md
+├── LICENSE
+├── .gitignore
+├── src/
+│   └── smart_parking.ino
+├── hardware/
+│   ├── components.md
+│   └── pin-configuration.md
+├── docs/
+│   ├── system-architecture.md
+│   ├── working-principle.md
+│   ├── circuit-diagram.png
+│   └── flowchart.png
+├── media/
+│   └── parking-system-front.jpg
+└── simulation/
+    └── README.md
+```
+
+## Documentation
+
+- [Components and BOM](hardware/components.md)
+- [Pin configuration](hardware/pin-configuration.md)
+- [System architecture](docs/system-architecture.md)
+- [Working principle](docs/working-principle.md)
+- [Flowchart](docs/flowchart.png)
+- [Simulation notes](simulation/README.md)
+
+## License
+
+MIT — see [LICENSE](LICENSE).

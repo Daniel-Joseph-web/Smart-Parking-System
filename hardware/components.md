@@ -5,7 +5,7 @@ Bill of materials for one parking bay with an automatic barrier.
 | # | Component | Qty | Purpose | Notes |
 | --- | --- | --- | --- | --- |
 | 1 | Arduino Uno R3 | 1 | Controller | Reads sensors, drives servo, LEDs, buzzer and LCD |
-| 2 | HC-SR04 ultrasonic sensor | 2 | Distance measurement | One at the entrance, one at the parking bay. The Mokxi simulation uses the 3.3 V HC-SR04P variant |
+| 2 | HC-SR04 ultrasonic sensor | 2 | Distance measurement | One at the entrance, one at the parking bay |
 | 3 | Hobby servo (SG90 or similar) | 1 | Barrier arm | 0 degrees = closed, 90 degrees = open |
 | 4 | 16x2 character LCD with I2C backpack | 1 | Status display | Default I2C address `0x27`, 16 columns x 2 rows |
 | 5 | Red LED | 1 | Bay full indicator | Via 220 ohm resistor |
@@ -19,7 +19,7 @@ Bill of materials for one parking bay with an automatic barrier.
 
 ## Power notes
 
-- The Uno's 5 V pin powers the LCD backpack, servo, LEDs and buzzer for a bench setup. A servo under load can cause brownouts on USB power; for a permanent install, power the servo from a separate 5 V supply and tie the grounds together.
-- Use the 3.3 V HC-SR04P (as in the simulation) if the ECHO pin is connected to a 3.3 V logic board. On a 5 V Uno the standard HC-SR04 can be wired directly, though a voltage divider on ECHO is safer.
+- The Arduino Uno is a 5 V board. For the bench build, the Uno 5 V pin feeds the LCD, both sensors, LEDs and buzzer. Wire each HC-SR04 VCC to 5 V and ECHO straight to the Uno. A servo that is lifting the arm can brown out USB power; if the board resets when the gate moves, power the servo from a separate 5 V supply and join the grounds.
+- Mokxi's ultrasonic part is labelled HC-SR04P (3.3–5 V). Same four pins and the same sketch. On real hardware a common 5 V HC-SR04 is the part to buy.
 
 See [pin-configuration.md](pin-configuration.md) for the exact wiring and [circuit-diagram.png](../docs/circuit-diagram.png) for the connection diagram.
