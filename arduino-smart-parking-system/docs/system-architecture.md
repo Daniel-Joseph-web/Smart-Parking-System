@@ -2,7 +2,7 @@
 
 The sketch runs as a single polling loop on the Arduino Uno. There is no RTOS or interrupt-driven sensing — every 100 ms the loop samples both sensors, updates the gate state, then refreshes the outputs.
 
-![Circuit diagram](circuit-diagram.png)
+![Circuit diagram from the Mokxi simulation](circuit-diagram.png)
 
 ## Blocks
 
