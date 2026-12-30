@@ -11,4 +11,4 @@ Project files live in [arduino-smart-parking-system/](arduino-smart-parking-syst
 - Sketch: [src/smart_parking.ino](arduino-smart-parking-system/src/smart_parking.ino)
 - Circuit (Mokxi screenshot): [docs/circuit-diagram.png](arduino-smart-parking-system/docs/circuit-diagram.png)
 - Flowchart: [docs/flowchart.png](arduino-smart-parking-system/docs/flowchart.png)
-- Run it in the browser: [Mokxi simulation](https://mokxi.com/p/GgaUvlrNuhoQzcrO?utm_source=share&utm_medium=link&ref=joseph-daniel)
+- Run it in the browser: [Mokxi simulation](https://mokxi.com/p/APXWzouKcLyUz02o?utm_source=share&utm_medium=link&ref=joseph-daniel)

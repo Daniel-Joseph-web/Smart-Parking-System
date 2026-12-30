@@ -8,7 +8,7 @@ Bench prototype used as proof of work. LCD shows `Parking: FREE` / `Gate: OPEN`,
 
 ## Simulation
 
-Run the circuit in Mokxi: [Smart parking system (fork)](https://mokxi.com/p/GgaUvlrNuhoQzcrO?utm_source=share&utm_medium=link&ref=joseph-daniel)
+Run the circuit in Mokxi: [Smart parking system](https://mokxi.com/p/APXWzouKcLyUz02o?utm_source=share&utm_medium=link&ref=joseph-daniel)
 
 See [simulation/README.md](simulation/README.md) for how to run it. The circuit diagram in [docs/circuit-diagram.png](docs/circuit-diagram.png) is a screenshot of that simulation.
 
