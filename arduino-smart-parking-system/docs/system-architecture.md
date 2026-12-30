@@ -14,7 +14,7 @@ The sketch runs as a single polling loop on the Arduino Uno. There is no RTOS or
 
 **Indication** — `updateLEDs()` maps `bayOccupied` and `gateState` to the three LEDs; `updateLCD()` writes the occupancy line and the gate state line, padding each to 16 characters so shorter messages clear the old text.
 
-![Flowchart](flowchart.png)
+![Control flowchart](flowchart.png)
 
 ## Data flow
 
