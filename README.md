@@ -6,7 +6,13 @@ A single-bay parking barrier built on an Arduino Uno. Two HC-SR04 ultrasonic sen
 
 [Demo — run the circuit in Mokxi](https://mokxi.com/p/APXWzouKcLyUz02o?utm_source=share&utm_medium=link&ref=joseph-daniel)
 
-Bench prototype. The LCD reads `Parking: FREE` / `Gate: OPEN`, the yellow LED is on and the servo is at the open position. See [simulation/README.md](simulation/README.md) for how to run the sim. The circuit diagram in [docs/circuit-diagram.png](docs/circuit-diagram.png) is a screenshot of that circuit.
+Bench prototype. First photo: LCD `Parking: FREE` / `Gate: OPEN`, yellow LED on. Then the bay-full case, idle (free + closed), and an overhead of the wiring. See [simulation/README.md](simulation/README.md) for how to run the sim. Circuit diagram: [docs/circuit-diagram.png](docs/circuit-diagram.png).
+
+![Bay full, gate closed](media/parking-system-full.jpg)
+
+![Bay free, gate closed](media/parking-system-free.jpg)
+
+![Overhead wiring](media/parking-system-overhead.jpg)
 
 ## What it does
 
@@ -47,7 +53,10 @@ If your LCD I2C backpack is not at `0x27`, change the address in the `lcd` decla
 │   ├── circuit-diagram.png
 │   └── flowchart.png
 ├── media/
-│   └── parking-system-front.jpg
+│   ├── parking-system-front.jpg
+│   ├── parking-system-full.jpg
+│   ├── parking-system-free.jpg
+│   └── parking-system-overhead.jpg
 └── simulation/
     └── README.md
 ```
