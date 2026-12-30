@@ -22,7 +22,7 @@ The sketch runs as a single polling loop on the Arduino Uno. There is no RTOS or
 2. `readSensors()` pings the entrance sensor, waits 60 ms for the echo to settle, pings the bay sensor, then applies hysteresis to `bayOccupied`.
 3. `updateGate()` runs the state machine using `carAtEntrance()` and `bayOccupied`, and records `lastSeenTime` whenever a car is in the entrance zone.
 4. `updateLEDs()` and `updateLCD()` reflect the new state.
-5. Once per second, `loop()` prints both distances and the occupancy flag to Serial at 9600 baud.
+5. Once per second, `loop()` prints `Entry: … cm | Park: … cm | Occupied: yes/no` to Serial at 9600 baud. Parking free/full and the gate text are written to the LCD, not Serial.
 
 ## Timing
 
